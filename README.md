@@ -66,6 +66,7 @@ görür. Birinin yaptığı değişiklik, sayfa yenilenmeden diğerlerinin ekran
 - 🗂️ **Mevcudat:** Karakter, mekân, taşıt ve grup kartlarını iç içe dizdiğin sınırsız bir masa
 - 📜 **Karakter kağıtları:** Can, Mana, Takat ve Metanet; çanta, yetenekler, Journal ve görevler
 - 🍺 **Tavern:** Meggy'nin anlatıcı sesiyle sahne ve konuşma ekranı; konuşma geçmişi saklanır
+  (Meggy'nin sesi [ElevenLabs](https://elevenlabs.io) ile üretildi)
 - 🎭 **Roller:** Anlatıcı her şeyi yönetir, oyuncu yalnız kendi karakterini
 - ⚡ **Canlı eşitleme:** WebSocket ile anında; aynı anda yapılan düzenlemeler birleştirilir
 - 🎲 **Masa sohbeti ve zar:** `/zar 2d6+1`, `/zar d20`; zar sunucuda atılır
