@@ -1,0 +1,5 @@
+# Text files are stored and checked out with LF on every platform: the generated
+# Alekrythae.alek entry and its tests compare sources byte for byte.
+* text=auto eol=lf
+# Windows launchers must keep CRLF
+*.cmd text eol=crlf

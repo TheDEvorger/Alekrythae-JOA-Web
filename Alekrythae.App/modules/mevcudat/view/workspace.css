@@ -1,0 +1,114 @@
+.joa-world-shell {
+ position:fixed;inset:0;z-index:2147483200;display:grid;grid-template-rows:72px minmax(0,1fr);
+ overflow:hidden;background:#03090e;color:#e9f0f2;font-family:"Segoe UI",sans-serif;outline:none;
+}
+.joa-topbar {display:grid;align-items:center;border-bottom:1px solid #bc974a7a;background:linear-gradient(#08131c,#040a0f);z-index:20}
+.joa-brand,.joa-clock {display:flex;align-items:center;gap:12px;padding:0 22px}
+.joa-brand img {width:47px;height:47px;border-radius:50%;object-fit:cover;box-shadow:0 0 26px #2bb8f085}
+.joa-brand span,.joa-title {display:flex;flex-direction:column}
+.joa-brand strong,.joa-title strong {font-family:Georgia,serif;color:#ead6a4;letter-spacing:.07em}
+.joa-brand small,.joa-title small {color:#7693a1}
+.joa-title {text-align:center;border-inline:1px solid #243844}
+.joa-title strong {font-size:1.26rem}
+.joa-title small {margin-top:4px;color:#c6a95f}
+.joa-clock {justify-content:flex-end}
+.joa-inventory-page-stage {position:relative;min-width:0;min-height:0;overflow:hidden;padding:16px}
+.joa-inventory-page-surface {
+ height:100%;min-height:0;display:grid;grid-template-rows:auto auto minmax(0,1fr);overflow:hidden;
+ border:1px solid #4f97b580;border-radius:18px;background:linear-gradient(160deg,#06141d,#02080d);
+ box-shadow:inset 0 0 80px #11577414,0 22px 70px #0007;
+}
+.joa-inventory-page-surface>header {
+ display:flex;align-items:center;justify-content:space-between;gap:20px;padding:15px 18px;
+ border-bottom:1px solid #4c7c9173;background:linear-gradient(90deg,#081c27,#050e15);
+}
+.joa-inventory-page-surface>header>div:first-child {display:grid;gap:3px}
+.joa-inventory-page-surface>header small {color:#6fd7f5;font-size:.61rem;font-weight:900;letter-spacing:.15em}
+.joa-inventory-page-surface>header strong {color:#eddfb9;font:900 1.06rem Georgia,serif}
+.basic-view-controls {display:flex;align-items:center;gap:12px}
+.basic-zoom-value {min-width:44px;color:#c7b77e;font:700 12px/1 monospace;text-align:right}
+.joa-inventory-help {margin:0;padding:9px 18px;border-bottom:1px solid #405d6c70;color:#8da8b4;background:#030b11}
+.joa-inventory-help::after {content:none!important;display:none!important}
+.joa-inventory-tree {
+ position:relative;min-width:0;min-height:0;width:100%;height:100%;overflow:hidden!important;
+ padding:0!important;overscroll-behavior:none;touch-action:none;contain:layout paint;
+}
+.joa-inventory-tree-track {
+ position:absolute;left:28px;top:24px;display:flex;flex-direction:column;align-items:flex-start;
+ width:max-content;min-width:max-content;min-height:max-content;padding:12px 72px 72px 12px;
+ transform-origin:0 0;transition:none;box-sizing:border-box;
+}
+.joa-tree-row {
+ --node-accent:#71cde9;--tree-indent:0px;position:relative;display:flex;align-items:center;gap:12px;
+ width:max-content;min-height:124px;margin:7px 0 7px var(--tree-indent);
+ padding:12px 16px 12px 8px;box-sizing:border-box;border:2px solid color-mix(in srgb,var(--node-accent) 55%,#243844);
+ border-left:5px solid var(--node-accent);border-radius:16px;
+ background:linear-gradient(105deg,color-mix(in srgb,var(--node-accent) 9%,#071017),#050b10 80%);
+ box-shadow:0 5px 16px #0004;touch-action:none;transition:border-color .16s,box-shadow .16s,transform .16s;isolation:isolate;
+}
+.joa-tree-row:hover {border-color:var(--node-accent);box-shadow:0 0 18px color-mix(in srgb,var(--node-accent) 14%,transparent)}
+.joa-tree-row.selected {outline:2px solid #f5e6b6;outline-offset:2px}
+.joa-tree-row.party {display:none}
+.joa-tree-caret {flex:0 0 14px;color:var(--node-accent);font-size:16px;text-align:center}
+.joa-tree-glyph {position:relative;flex:0 0 88px;display:grid;place-items:center;width:88px;height:88px;color:var(--node-accent)}
+.joa-tree-portrait {
+ position:relative;display:block;width:84px;height:84px;overflow:hidden;border-radius:50%;border:2px solid var(--node-accent);
+ background:#061017;box-shadow:0 0 0 3px #07121c,0 0 15px color-mix(in srgb,var(--node-accent) 24%,transparent);
+}
+.joa-entity-mark {position:relative;display:block;width:25px;height:25px;transform:rotate(45deg);border:2px solid currentColor;box-shadow:0 0 12px currentColor}
+.joa-entity-mark::after {content:"";position:absolute;inset:5px;border:1px solid currentColor}
+.joa-tree-glyph>b {
+ position:absolute;right:-4px;bottom:0;display:grid;place-items:center;min-width:22px;height:22px;padding:0 4px;
+ box-sizing:border-box;border:1px solid currentColor;border-radius:999px;background:#061017;font:800 11px/1 system-ui;
+}
+.joa-tree-copy {flex:0 0 auto;display:grid;justify-items:center;gap:7px;min-width:120px;text-align:center}
+.joa-tree-copy strong {display:grid;gap:3px;font:800 1.04rem/1.3 Georgia,serif;color:#edf4f4;white-space:nowrap}
+.joa-tree-name-mark {color:var(--node-accent);font:400 .9rem/1 Georgia,serif}
+.joa-tree-copy small {color:var(--node-accent);font:600 .73rem/1.3 "Segoe UI",sans-serif;white-space:nowrap}
+.joa-tree-tavern-speaker {
+ flex:0 0 auto;display:flex;align-items:center;justify-content:center;gap:7px;min-width:102px;min-height:40px;padding:8px 12px;
+ border:1px solid #e1b8417a;border-radius:10px;background:linear-gradient(160deg,#19252b,#050c12);
+ color:#e9c96d;font:800 10px/1 system-ui;letter-spacing:.04em;transition:border-color .16s,transform .16s;
+}
+.joa-tree-tavern-speaker svg {width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.joa-tree-tavern-speaker:hover {color:#b8f2ff;border-color:#ffe08a;transform:translateY(-1px)}
+.joa-tree-tavern-speaker.active {color:#9bf0ce;border-color:#58dcaf;background:linear-gradient(160deg,#0a342a,#041212)}
+.joa-tree-row.dragging {opacity:.36;transform:scale(.985)}
+.joa-tree-row.drop-inside {outline:2px solid var(--node-accent);outline-offset:2px;transform:translateX(7px)}
+.joa-tree-row.drop-before::before,.joa-tree-row.drop-after::after {content:"";position:absolute;left:8px;right:8px;height:3px;background:var(--node-accent);border-radius:10px}
+.joa-tree-row.drop-before::before {top:-6px}
+.joa-tree-row.drop-after::after {bottom:-6px}
+.joa-inventory-tree.drop-root {outline:2px dashed #6edcff;outline-offset:-7px}
+.joa-tree-drag-ghost {
+ position:fixed;z-index:2147483646;pointer-events:none;padding:10px 16px;border:1px solid #75e2ff;
+ border-radius:10px;background:#030d14;color:#effaff;box-shadow:0 14px 38px #0009;transform:rotate(-1deg);
+}
+html.joa-inventory-pointer-dragging * {user-select:none!important;-webkit-user-select:none!important}
+.joa-inventory-empty {display:grid;gap:12px;min-width:420px;margin:20px;padding:26px;color:#91adbb}
+.joa-inventory-empty strong {font:800 1.4rem Georgia,serif;color:#ead6a4}
+.joa-inventory-empty button {width:max-content;padding:12px 20px;border:1px solid #71d5f5;border-radius:10px;background:#123749;color:#e7faff}
+.joa-rune-confirm {position:fixed;inset:0;z-index:2147483646;display:grid;place-items:center;padding:24px;background:#000509d9}
+.joa-rune-confirm>section {
+ display:grid;gap:18px;width:min(540px,92vw);padding:26px;box-sizing:border-box;
+ border:1px solid #71dcff;border-radius:18px;background:linear-gradient(155deg,#0a2430,#050d13 70%);box-shadow:0 24px 80px #000b;
+}
+.joa-rune-confirm i {color:#87e7ff;font-size:1.3rem}
+.joa-rune-confirm small {color:#84d9ef;letter-spacing:.12em;font-weight:800}
+.joa-rune-confirm strong {color:#f2dfad;font:800 1.1rem/1.5 Georgia,serif}
+.joa-rune-confirm section>div {display:flex;justify-content:flex-end;gap:10px}
+.joa-rune-confirm button {min-height:42px;padding:0 16px;border:1px solid #456776;border-radius:10px;background:#071721;color:#dcecf2}
+.joa-rune-confirm button[data-yes] {border-color:#d0ac46;background:#302408;color:#ffe59b}
+.joa-tree-row.item-transfer-target {border-color:#ffe48c}
+.joa-tree-row.item-transfer-unavailable {opacity:.34}
+.joa-item-transfer-pick {padding:9px 12px;border:1px solid #eec54d;border-radius:20px;background:#1d220e;color:#ffe59b;font:800 10px/1 system-ui}
+.joa-tree-row.travel-group {--node-accent:#f1cf63}
+.joa-tree-row.travel-group .joa-entity-mark {border-radius:50%;transform:none}
+.basic-portal {padding:0;border:0;background:transparent}
+.basic-actions>button {border:1px solid #719bb0;border-radius:8px;background:#10232e;color:#ebdfc0}
+.joa-inventory-page-shell>.alek-v2-modal-shade {position:absolute!important;inset:0!important;z-index:200!important}
+@media(max-width:900px) {
+ .joa-inventory-page-stage {padding:8px}
+ .joa-brand {padding-inline:12px}
+ .joa-inventory-tree-track {left:12px;top:12px}
+ .joa-tree-row {gap:10px}
+}

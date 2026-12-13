@@ -1,0 +1,32 @@
+{
+  "name": "alekrythae-joa-web",
+  "version": "1.0.0",
+  "description": "Ałek’ryŧhæ · Meggy's JOA — browser-based multiplayer table for tabletop role-playing (Mevcudat, character sheets, Tavern).",
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE.md",
+  "author": "TheDEvorger",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/main.js",
+    "host": "node server/host.js",
+    "test": "node --test Alekrythae.App/tests/*.test.js server/tests/*.test.js",
+    "test:app": "node --test Alekrythae.App/tests/*.test.js",
+    "test:server": "node --test server/tests/*.test.js",
+    "test:web-multiplayer": "node tools/web-multiplayer-smoke.cjs",
+    "test:web-shortcuts": "node tools/web-shortcut-smoke.cjs",
+    "build:entry": "node tools/build-entry.js",
+    "build:check": "node tools/build-entry.js --check",
+    "test:basic-native": "node tools/run-basic-smoke.cjs",
+    "benchmark:inventory": "node tools/benchmark-inventory.js",
+    "benchmark:inventory-catalog": "node tools/benchmark-inventory-catalog.js",
+    "benchmark:inventory-dom": "node tools/benchmark-inventory-dom.js",
+    "package:basic": "node tools/package-joa.js"
+  },
+  "devDependencies": {
+    "acorn": "8.18.0",
+    "linkedom": "0.18.13",
+    "prettier": "3.9.8"
+  }
+}

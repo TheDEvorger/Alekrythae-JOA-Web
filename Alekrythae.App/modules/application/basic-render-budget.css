@@ -1,0 +1,35 @@
+:root{
+ --alek-cursor-default:url("https://alek-assets.local/Assets/cursors/joa.svg") 4 2,default;
+ --alek-cursor-action:url("https://alek-assets.local/Assets/cursors/action.svg") 16 16,pointer;
+ --alek-cursor-pan:url("https://alek-assets.local/Assets/cursors/pan.svg") 20 20,move;
+}
+html body,html body *{cursor:var(--alek-cursor-default)!important}
+html body :is(input,textarea,[contenteditable="true"]){cursor:text!important}
+html body :is(button,a,select,[role="button"],.joa-tree-row,.speaker-chip){cursor:var(--alek-cursor-action)!important}
+html body .joa-inventory-page-shell .joa-inventory-tree{cursor:var(--alek-cursor-pan)!important}
+html body .joa-inventory-page-shell.inventory-panning .joa-inventory-tree,
+html.joa-inventory-pointer-dragging body *{cursor:var(--alek-cursor-pan)!important}
+html.basic-inventory-active #alekV2Shell{visibility:hidden!important;content-visibility:hidden!important}
+html.basic-inventory-active #alekV2Shell *,html.basic-inventory-active #alekV2Shell::before,
+html.basic-inventory-active #alekV2Shell::after{animation-play-state:paused!important;will-change:auto!important}
+html.basic-edition .v9-cosmic-backdrop img{animation:none!important;will-change:auto!important}
+html.basic-edition .basic-app-backdrop{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.basic-edition :is(.joa-topbar,.joa-inventory-page-surface,.tavern-meggy-col,.tavern-center,.tavern-speakers,.stage-head){
+ backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+html.basic-edition .joa-inventory-tree-track{will-change:auto!important}
+html.basic-edition .inventory-panning .joa-inventory-tree-track{will-change:transform!important}
+/* The sheet's opening slide ends at its normal position. Holding its last keyframe ("both") kept the panel an
+   animating layer with its own opacity surface, re-rendered with a duplicate resource layer on every bar frame.
+   will-change keeps the panel's own snapped, grayscale-text layer, so its pixels stay as they were. */
+html.basic-edition #alekLegacyMainPanel.character-detail-open>.character-detail-panel{
+ animation-fill-mode:backwards!important;will-change:transform!important}
+/* The view entry (blur(2px)→none) held with "both" leaves blur(0px) and an active opacity animation on the whole
+   view. That invisible blur kept a full-view filter surface re-rendered for every frame of the Meggy breathing. */
+html.basic-edition body .alek-v2-content.v9-view-enter{animation-fill-mode:backwards!important;will-change:transform!important}
+/* User decision (21 Nov 2026): the stat wheel's full-screen blur(3px) was recomputed on every frame of the pulsing
+   stat values and rotating layers (~75 % GPU). Behind an 86 %-dark tint it changed 0.08 % of pixels by >16/255. */
+html.basic-edition .alek-stat-modal-overlay{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* User decision (21 Nov 2026): the stat wheel follows the profile rate (30 Hz in efficient) with its 24 value pulses on the
+   same shared frames (rendering/ambient-clock.js). Painted pulses repainted the wheel every frame; as their own layers they
+   only move (frozen pulses: 0 differing pixels with and without the layer). */
+html.basic-edition .alek-stat-modal-overlay .alek-stat-value{will-change:transform,filter!important}

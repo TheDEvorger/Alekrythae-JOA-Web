@@ -1,0 +1,42 @@
+.basic-date-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.basic-date-fields[hidden]{display:none!important}
+.basic-date-fields label,.basic-chronicle-panel section>label{display:grid;gap:7px;color:#9ab8c7;font-size:.85rem}
+.basic-date-fields input,.basic-chronicle-panel select{width:100%;box-sizing:border-box;padding:10px;border:1px solid #365d6f;
+ border-radius:9px;background:#07141e;color:#e3edf3;font:inherit}
+.basic-clock-panel p,.basic-chronicle-panel p{color:#b9cdd5;line-height:1.6}
+.basic-chronicle-panel section{padding:14px 0;border-top:1px solid #25404d}
+.basic-dialog-status{color:#eac882!important;min-height:1.4em}
+.basic-transfer-panel p{color:#b9cdd5;line-height:1.7}
+html body .shortcut-atlas-shade.basic-shortcut-shade{position:fixed!important;inset:0!important;z-index:2147483647!important;
+ display:grid!important;place-items:center!important;padding:24px!important;box-sizing:border-box!important;
+ background:rgba(0,6,12,.87);overflow:auto!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.basic-shortcut-panel{width:min(740px,100%);max-height:90vh;overflow:auto;border:1px solid #42788c;border-radius:20px;
+ padding:24px;background:linear-gradient(145deg,#0d202c,#050d14);box-sizing:border-box;color:#d9e9f0;box-shadow:0 20px 80px #0008}
+.basic-shortcut-panel header{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #294755;padding-bottom:15px}
+.basic-shortcut-panel h2{margin:0;font:700 1.6rem Georgia,serif;color:#efdcad}
+.basic-shortcut-panel button{padding:9px 14px;border:1px solid #568c9f;background:#102b39;color:#dfedf3;border-radius:10px}
+.basic-shortcut-panel dl{display:grid;grid-template-columns:130px 1fr;align-items:center;gap:0;margin:14px 0}
+.basic-shortcut-panel dt,.basic-shortcut-panel dd{margin:0;padding:11px 0;border-bottom:1px solid #1b3441;font-size:.88rem}
+.basic-shortcut-panel kbd{border:1px solid #486c7b;border-bottom-width:3px;border-radius:6px;padding:4px 8px;background:#122a37;color:#e4f6ff}
+.basic-shortcut-panel p{font-size:.8rem;color:#85a9bb;line-height:1.5}
+.joa-inventory-page-shell .basic-actions{gap:8px;padding-inline:18px}
+.joa-inventory-page-shell .basic-tool{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+ width:62px;height:50px;min-width:0;padding:6px 3px;border:1px solid #355b6b;border-radius:12px;
+ background:linear-gradient(145deg,#132b38,#08131d);color:#afd9e9;transition:border-color .16s,background .16s}
+.basic-tool svg{width:20px;height:20px;flex-shrink:0}
+.basic-tool span{font-size:9px;white-space:nowrap;line-height:1}
+.joa-inventory-page-shell .basic-tool:hover{border-color:#a6d8e8;background:#173b4c;color:#f5e5b8}
+.joa-inventory-page-shell .basic-tavern{position:relative;display:grid;place-items:center;padding:2px;width:55px;height:55px;
+ border:1px solid #72daff;border-radius:50%;background:#04111b;box-shadow:0 0 16px #46bfe536;margin-left:6px}
+.basic-tavern img{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:center 42%;pointer-events:none}
+.basic-tavern span{position:absolute;bottom:-5px;background:#071721;border:1px solid #476978;border-radius:7px;padding:2px 6px;color:#e5d3a5;font-size:9px}
+.basic-tavern:hover{border-color:#fff0b3!important}
+.joa-inventory-help{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;font-size:11px!important;padding-block:8px!important}
+.basic-key-hints{color:#c5b77d}
+.joa-inventory-help .basic-help{width:auto;height:auto;padding:4px 9px;border:1px solid #385e6e;border-radius:7px;font-size:11px;background:#102532;color:#b8d5e2}
+.basic-home{border:1px solid #335365;background:#0c1d28;color:#8ab2c3;border-radius:8px;padding:7px 11px;font-size:11px}
+.joa-inventory-page-shell .joa-topbar{grid-template-columns:minmax(220px,1fr) minmax(220px,.8fr) auto}
+@media(max-width:1000px){.joa-inventory-page-shell .joa-title{display:none}.joa-inventory-page-shell .joa-topbar{grid-template-columns:1fr auto}}
+@media(max-width:660px){.basic-date-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.basic-shortcut-panel{padding:15px}
+ .basic-shortcut-panel dl{grid-template-columns:100px 1fr}.joa-brand span{display:none}.joa-inventory-page-shell .basic-actions{padding-inline:7px;gap:4px}
+ .joa-inventory-page-shell .basic-tool{width:44px}.basic-tool span{font-size:8px}.joa-brand{padding-inline:8px}}

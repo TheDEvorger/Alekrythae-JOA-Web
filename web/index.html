@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<title>Ałek’ryŧhæ · JOA Masası</title>
+<link rel="stylesheet" href="/web/lobby.css">
+</head>
+<body>
+<main class="lobby">
+    <header class="lobby-brand">
+        <img class="lobby-moon" src="/web/blue-moon.webp" width="92" height="92" alt="">
+        <h1>AŁEK’RYŦHÆ</h1>
+        <p>Journey of Adventure · çok oyunculu masa</p>
+    </header>
+
+    <section class="lobby-card" data-view="join" hidden>
+        <h2>Masaya giriş</h2>
+        <p class="lobby-lead" data-join-title></p>
+        <div class="lobby-returning" data-returning hidden>
+            <p>Bu tarayıcıda <strong data-returning-name></strong> olarak girişlisin.</p>
+            <a class="lobby-button lobby-primary" data-returning-link>Masaya dön</a>
+        </div>
+        <form data-join-form>
+            <p class="lobby-hint">İlk kez geliyorsan adını yaz ve kendine bir parola belirle. Sonraki oturumlarda aynı ad ve
+                parolayla girersin; karakterin ve kaldığın yer seni bekler.</p>
+            <label>Adın<input name="name" maxlength="40" required autocomplete="username"></label>
+            <label>Parolan <small>(en az 4 karakter)</small><input name="password" type="password" minlength="4" required autocomplete="current-password"></label>
+            <label data-password-row hidden>Masa parolası <small>(yalnız ilk girişte)</small><input name="tablePassword" type="password" autocomplete="off"></label>
+            <button class="lobby-button lobby-primary" type="submit">Giriş yap</button>
+        </form>
+    </section>
+
+    <section class="lobby-card" data-view="message" hidden>
+        <h2 data-message-title></h2>
+        <p class="lobby-lead" data-message-text></p>
+        <a class="lobby-button lobby-primary" data-message-link hidden></a>
+    </section>
+
+    <section class="lobby-card" data-view="create" hidden>
+        <h2>Yeni masa kur</h2>
+        <p class="lobby-lead">Masayı sen kurarsan Anlatıcı sensin. Arkadaşlarını davet bağlantısıyla çağır;
+            herkes aynı maceraları, karakter kağıtlarını ve Tavern’i canlı olarak paylaşır.</p>
+        <form data-create-form>
+            <label>Masanın adı<input name="name" maxlength="60" placeholder="Ałek’ryŧhæ Masası"></label>
+            <label>Senin adın<input name="masterName" maxlength="40" required autocomplete="username" placeholder="Anlatıcı"></label>
+            <label>Senin parolan <small>(en az 4 karakter; başka cihazdan Anlatıcı olarak girmek için)</small>
+                <input name="masterPassword" type="password" minlength="4" required autocomplete="new-password"></label>
+            <label>Masa parolası <small>(isteğe bağlı; yeni oyuncular ilk girişte yazar)</small><input name="password" type="password" autocomplete="off"></label>
+            <label data-admin-row hidden>Sunucu anahtarı <small>(sunucu konsolunda yazar)</small><input name="adminKey" autocomplete="off"></label>
+            <button class="lobby-button lobby-primary" type="submit">Masayı kur</button>
+        </form>
+        <div class="lobby-created" data-created hidden>
+            <p>Masa hazır. Bu bağlantıyı oyuncularınla paylaş:</p>
+            <div class="lobby-invite"><input data-invite readonly><button type="button" class="lobby-button" data-copy>Kopyala</button></div>
+            <small class="lobby-reach" data-reach></small>
+            <a class="lobby-button lobby-primary" data-enter>Masaya gir</a>
+        </div>
+    </section>
+
+    <section class="lobby-card lobby-known" data-known hidden>
+        <h2>Masaların</h2>
+        <ul data-known-list></ul>
+    </section>
+
+    <p class="lobby-error" data-error role="alert"></p>
+</main>
+<script src="/web/invite-link.js"></script>
+<script src="/web/lobby.js"></script>
+</body>
+</html>

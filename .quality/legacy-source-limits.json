@@ -1,0 +1,47 @@
+{
+  "recordedAt": "2026-09-20",
+  "policy": "Temporary migration limits; new source maximum 300 lines / 220 columns. Lower limits when extracting legacy code.",
+  "files": {
+    "Alekrythae.App/manifest.json": {
+      "maxLines": 416,
+      "maxColumns": 220,
+      "reason": "Declarative asset inventory grew with focused 3D modules; executable sources retain the 300-line limit."
+    },
+    "Alekrythae.App/legacy/legacy-app.js": {
+      "maxLines": 20597,
+      "maxColumns": 7514
+    },
+    "Alekrythae.App/modules/application/gpu-auto.module.js": {
+      "maxLines": 300,
+      "maxColumns": 385
+    },
+    "Alekrythae.App/modules/application/lore-language.module.js": {
+      "maxLines": 1430,
+      "maxColumns": 2891
+    },
+    "Alekrythae.App/modules/application/music.module.js": {
+      "maxLines": 300,
+      "maxColumns": 301
+    },
+    "Alekrythae.App/modules/application/native-renderer.module.js": {
+      "maxLines": 529,
+      "maxColumns": 279
+    },
+    "Alekrythae.App/modules/application/performance.module.js": {
+      "maxLines": 300,
+      "maxColumns": 380
+    },
+    "Alekrythae.App/modules/character-stats/canonical-character-ui.css": {
+      "maxLines": 1579,
+      "maxColumns": 421
+    },
+    "Alekrythae.App/modules/character-stats/stat-circle.css": {
+      "maxLines": 300,
+      "maxColumns": 9005
+    },
+    "Alekrythae.App/tests/r112-boot-loader.test.js": {
+      "maxLines": 300,
+      "maxColumns": 265
+    }
+  }
+}

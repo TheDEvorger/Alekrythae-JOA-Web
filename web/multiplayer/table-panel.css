@@ -1,0 +1,158 @@
+/* Table panel and boot screen for the web host. Static surfaces only: no animated
+   filters, so the application's GPU budget is unaffected. */
+.joa-web-loading {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #02060b;
+    color: #a9dff4;
+    font: 15px/1.5 Georgia, "Times New Roman", serif;
+    letter-spacing: 0.06em;
+}
+.joa-web-loading-error { color: #ffb4a8; padding: 32px; text-align: center; }
+.joa-web-notice {
+    position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 9999;
+    background: rgba(5, 10, 20, 0.95); border: 1px solid #3a7bd5; color: #e0e0e0;
+    padding: 15px 30px; border-radius: 8px; font-family: Consolas, monospace;
+}
+
+.joa-table-panel {
+    position: fixed;
+    left: 14px;
+    bottom: 14px;
+    /* Above the Mevcudat workspace (2147483200), below the application's own modals (2147483490+). */
+    z-index: 2147483300;
+    font: 13px/1.4 "Segoe UI", system-ui, sans-serif;
+    color: #e6eef6;
+    cursor: auto;
+}
+.joa-table-panel[hidden] { display: none; }
+.joa-table-panel button { font: inherit; cursor: pointer; }
+
+.joa-table-pill {
+    display: flex; align-items: center; gap: 8px; max-width: 280px;
+    padding: 7px 12px; border-radius: 999px;
+    border: 1px solid rgba(127, 211, 255, 0.35); background: rgba(8, 14, 26, 0.88); color: inherit;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+.joa-table-pill:hover, .joa-table-pill:focus-visible { border-color: #7fd3ff; outline: none; }
+.joa-table-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.joa-table-count { padding: 0 7px; border-radius: 999px; background: rgba(127, 211, 255, 0.16); color: #bfe9ff; }
+.joa-table-unread:empty { display: none; }
+.joa-table-unread { padding: 0 6px; border-radius: 999px; background: #ff8fb1; color: #1a0610; font-weight: 700; }
+.joa-table-signal, .joa-table-dot { width: 9px; height: 9px; border-radius: 50%; flex: none; background: #6b7a88; }
+.joa-table-panel[data-status="online"] .joa-table-signal { background: #8ff0a4; }
+.joa-table-panel[data-status="reconnecting"] .joa-table-signal { background: #ffcf6b; }
+.joa-table-panel[data-status="offline"] .joa-table-signal { background: #ff7a7a; }
+.joa-table-panel[data-sync="waiting"] .joa-table-signal { background: #7fd3ff; }
+
+.joa-table-sheet {
+    display: none; flex-direction: column; gap: 10px;
+    position: absolute; left: 0; bottom: 46px; width: min(360px, calc(100vw - 28px)); max-height: min(560px, calc(100vh - 80px));
+    padding: 14px; border-radius: 14px; border: 1px solid rgba(90, 62, 157, 0.9);
+    background: rgba(10, 12, 22, 0.97); box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+}
+.joa-table-panel[data-open="true"] .joa-table-sheet { display: flex; }
+.joa-table-header { display: flex; align-items: center; justify-content: space-between; font-size: 15px; }
+.joa-table-close { border: 0; background: none; color: #9fb3c6; font-size: 20px; line-height: 1; }
+.joa-table-status { margin: 0; color: #9fb3c6; font-size: 12px; }
+.joa-table-invite { display: flex; gap: 8px; flex-wrap: wrap; }
+.joa-table-invite:empty { display: none; }
+.joa-table-invite button, .joa-table-tools button, .joa-chat-form button {
+    padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(127, 211, 255, 0.3);
+    background: rgba(127, 211, 255, 0.08); color: #dff4ff;
+}
+.joa-table-invite .joa-table-primary { background: #3a2a6e; border-color: #7d61d6; }
+.joa-table-reach { flex-basis: 100%; color: #8fa3b6; font-size: 12px; }
+
+.joa-table-players { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 140px; overflow: auto; }
+.joa-table-player { display: grid; grid-template-columns: 12px auto 1fr; align-items: center; column-gap: 8px; }
+.joa-table-player small { grid-column: 2 / 4; color: #8fa3b6; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.joa-table-role { justify-self: start; font-style: normal; font-size: 11px; padding: 0 6px; border-radius: 6px; background: #3a2a6e; color: #e2d6ff; }
+
+.joa-table-chat { display: flex; flex-direction: column; gap: 6px; min-height: 0; flex: 1; }
+.joa-chat-log { list-style: none; margin: 0; padding: 8px; flex: 1; min-height: 120px; max-height: 220px; overflow: auto;
+    border-radius: 10px; background: rgba(255, 255, 255, 0.03); border: 1px solid rgba(255, 255, 255, 0.06); }
+.joa-chat-line { display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0; word-break: break-word; }
+.joa-chat-line time { color: #64788b; font-size: 11px; }
+.joa-chat-dice span { color: #ffe27a; }
+.joa-chat-form { display: flex; gap: 6px; }
+.joa-chat-form input {
+    flex: 1; min-width: 0; padding: 7px 9px; border-radius: 8px; border: 1px solid rgba(127, 211, 255, 0.25);
+    background: rgba(0, 0, 0, 0.35); color: #eef6ff; font: inherit; cursor: text;
+}
+.joa-chat-hint { color: #ffb4a8; min-height: 0; }
+.joa-chat-hint:empty { display: none; }
+.joa-table-tools { display: flex; justify-content: space-between; gap: 8px; }
+/* The sheet scrolls as a whole; its parts keep their natural height instead of overlapping. */
+.joa-table-sheet { overflow-y: auto; }
+.joa-table-sheet > * { flex-shrink: 0; }
+
+/* Players and characters (table-roster.js). */
+.joa-table-roster:empty { display: none; }
+.joa-table-roster h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: #b9a8ff; letter-spacing: 0.04em; text-transform: uppercase; }
+.joa-roster-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; max-height: 200px; overflow: auto; }
+.joa-roster-row { display: grid; gap: 3px; padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.03); }
+.joa-roster-head { display: flex; align-items: center; gap: 8px; }
+.joa-roster-head .joa-table-dot { border: 1px solid; }
+.joa-roster-row small { color: #8fa3b6; }
+.joa-roster-warn { font-style: normal; font-size: 11px; padding: 0 6px; border-radius: 6px; background: #5a3a12; color: #ffd9a0; }
+.joa-roster-tools { display: flex; gap: 6px; flex-wrap: wrap; }
+.joa-roster-tools select, .joa-roster-tools button {
+    padding: 4px 8px; border-radius: 7px; border: 1px solid rgba(127, 211, 255, 0.3);
+    background: rgba(127, 211, 255, 0.08); color: #dff4ff; font: inherit; font-size: 12px;
+}
+.joa-roster-tools select option { background: #0a0c16; }
+
+/* Read-only sheet badge (access.js). Positioned out of the sheet's flex layout. */
+.joa-sheet-lock {
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%); z-index: 30;
+    max-width: min(560px, 80%); padding: 6px 14px; border-radius: 999px;
+    border: 1px solid rgba(255, 207, 107, 0.55); background: rgba(24, 16, 4, 0.92); color: #ffe7b0;
+    font: 12px/1.35 "Segoe UI", system-ui, sans-serif; text-align: center; pointer-events: none;
+}
+.joa-sheet-lock-flash { animation: joa-lock-flash 0.6s ease-out; }
+@keyframes joa-lock-flash { from { background: rgba(120, 80, 10, 0.95); } to { background: rgba(24, 16, 4, 0.92); } }
+
+/* First character invitation (first-character.js). */
+.joa-first-character {
+    position: fixed; inset: 0; z-index: 2147483400; display: grid; place-items: center;
+    background: rgba(2, 6, 11, 0.72); font: 14px/1.5 "Segoe UI", system-ui, sans-serif; color: #e6eef6;
+}
+.joa-first-character-card {
+    width: min(460px, calc(100vw - 40px)); padding: 22px 24px; border-radius: 16px;
+    border: 1px solid rgba(125, 97, 214, 0.9); background: rgba(10, 12, 22, 0.98); box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
+}
+.joa-first-character-card h2 { margin: 0 0 10px; font: 600 20px/1.3 Georgia, serif; color: #e2d6ff; }
+.joa-first-character-card p { margin: 0 0 8px; }
+.joa-first-character-card small { color: #8fa3b6; }
+.joa-first-character-actions { display: flex; gap: 10px; margin-top: 16px; }
+.joa-first-character-actions button {
+    padding: 8px 14px; border-radius: 9px; border: 1px solid rgba(127, 211, 255, 0.3);
+    background: rgba(127, 211, 255, 0.08); color: #dff4ff; font: inherit; cursor: pointer;
+}
+.joa-first-character-actions .joa-table-primary { background: #3a2a6e; border-color: #7d61d6; }
+
+/* Lost host or session (connection-lock.js): above everything, static, no backdrop filter. */
+.joa-offline {
+    position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center;
+    background: rgba(2, 6, 11, 0.84); font: 14px/1.55 "Segoe UI", system-ui, sans-serif; color: #e6eef6; cursor: auto;
+}
+.joa-offline[hidden] { display: none; }
+.joa-offline-card {
+    width: min(500px, calc(100vw - 40px)); padding: 24px 26px; border-radius: 16px;
+    border: 1px solid rgba(255, 207, 107, 0.6); background: rgba(14, 12, 10, 0.98); box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6);
+}
+.joa-offline[data-mode="session"] .joa-offline-card { border-color: rgba(255, 143, 143, 0.65); }
+.joa-offline-card h2 { margin: 0 0 12px; font: 600 21px/1.3 Georgia, serif; color: #ffe7b0; }
+.joa-offline[data-mode="session"] h2 { color: #ffc4bd; }
+.joa-offline-card p { margin: 0 0 9px; }
+.joa-offline-card p:empty { display: none; }
+.joa-offline-hint { color: #bfe9ff; }
+.joa-offline-state { color: #8fa3b6; font-size: 12px; }
+.joa-offline-action {
+    margin-top: 8px; padding: 8px 16px; border-radius: 9px; border: 1px solid #7d61d6;
+    background: #3a2a6e; color: #f1ecff; font: inherit; cursor: pointer;
+}
+.joa-offline-action:focus-visible { outline: 2px solid #7fd3ff; outline-offset: 2px; }

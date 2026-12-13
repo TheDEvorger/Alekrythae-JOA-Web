@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+ <PropertyGroup>
+  <OutputType>Exe</OutputType>
+  <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+  <UseWPF>true</UseWPF>
+  <Nullable>enable</Nullable>
+  <ImplicitUsings>enable</ImplicitUsings>
+  <AssemblyName>Core.Compatibility</AssemblyName>
+  <NuGetAudit>false</NuGetAudit>
+ </PropertyGroup>
+ <ItemGroup>
+  <Reference Include="Alekrythae Core">
+   <HintPath>deps/Alekrythae Core.dll</HintPath>
+  </Reference>
+  <Reference Include="deps/Microsoft.Data.Sqlite.dll" />
+  <Reference Include="deps/SQLitePCLRaw.core.dll" />
+  <Reference Include="deps/SQLitePCLRaw.batteries_v2.dll" />
+  <Reference Include="deps/SQLitePCLRaw.provider.e_sqlite3.dll" />
+  <Content Include="deps/e_sqlite3.dll" Link="e_sqlite3.dll" CopyToOutputDirectory="PreserveNewest" />
+ </ItemGroup>
+</Project>

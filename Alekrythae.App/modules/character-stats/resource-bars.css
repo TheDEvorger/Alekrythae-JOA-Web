@@ -1,0 +1,35 @@
+/* A fill clips a full-track texture. Its changing size must never resize the texture. */
+#alekLegacyMainPanel.character-detail-open
+    > .character-detail-panel.character-master-detail
+    .energy-flow[data-orientation="horizontal"] {
+    inset: 0 auto 0 0 !important;
+    width: var(--track-w, 100%) !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    border-radius: 0 !important;
+}
+#alekLegacyMainPanel.character-detail-open
+    > .character-detail-panel.character-master-detail
+    .energy-flow[data-orientation="vertical"] {
+    inset: auto 0 0 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: var(--track-h, 100%) !important;
+    min-height: var(--track-h, 100%) !important;
+    border-radius: 0 !important;
+}
+#alekLegacyMainPanel.character-detail-open
+    > .character-detail-panel.character-master-detail
+    .energy-flow
+    > .energy-flow-canvas {
+    inset: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    border-radius: 0 !important;
+}

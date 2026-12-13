@@ -1,0 +1,9 @@
+/* Keep the inner list usable when summary cards exceed a short window's height. */
+#alekLegacyMainPanel #tabContent > .skills-scroll-surface {
+    flex: 1 0 220px !important;
+    min-height: 220px !important;
+}
+
+#alekLegacyMainPanel .alek-v2-modal-body {
+    color: #b9cbd4;
+}

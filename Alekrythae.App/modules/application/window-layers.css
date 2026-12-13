@@ -1,0 +1,27 @@
+.joa-world-shell {
+    --joa-layer-map-tools: 20;
+    --joa-layer-drawer: 40;
+    --joa-layer-portable: 50;
+}
+
+.joa-world-shell .joa-map-badge,
+.joa-world-shell .joa-layer-switch,
+.joa-world-shell .joa-scale-bar,
+.joa-world-shell .joa-map-legend {
+    z-index: var(--joa-layer-map-tools) !important;
+}
+
+.joa-world-shell .joa-inventory-drawer {
+    z-index: var(--joa-layer-drawer) !important;
+}
+
+.joa-world-shell .joa-portable-inventory {
+    z-index: var(--joa-layer-portable) !important;
+    max-width: 100%;
+    pointer-events: none;
+    overscroll-behavior: contain;
+}
+
+.joa-world-shell .joa-portable-inventory.open {
+    pointer-events: auto;
+}
